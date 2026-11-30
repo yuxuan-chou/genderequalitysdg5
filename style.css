@@ -1,0 +1,838 @@
+
+/* =================================
+   1. 品牌色彩與基本設定
+================================= */
+
+:root {
+    --color-primary: #D63384;
+    --color-secondary: #F8D7E8;
+    --color-accent: #8E2B63;
+    --color-bg: #FFFFFF;
+
+    --color-dark: #29232A;
+    --color-gray: #777078;
+    --color-light: #FFF5FA;
+
+    --font-main: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--color-dark);
+    background: var(--color-bg);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.section-padding {
+    padding: 100px 9%;
+}
+
+.section-tag {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+h2 span {
+    color: var(--color-primary);
+}
+
+/* =================================
+   2. 導覽列
+================================= */
+
+.navbar {
+    height: 76px;
+    padding: 0 9%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #F0E7EC;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--color-primary);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    color: var(--color-gray);
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: var(--color-primary);
+}
+
+.nav-button {
+    background: var(--color-primary);
+    color: white;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   3. Hero 首頁
+================================= */
+
+.hero {
+    min-height: 650px;
+    padding: 85px 9%;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #FFF5FA 0%,
+        #FFFFFF 65%,
+        #FCE5F0 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.25;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--color-primary);
+}
+
+.hero-content > p {
+    color: var(--color-gray);
+    max-width: 490px;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 25px;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.button-primary:hover {
+    background: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+}
+
+.button-outline {
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.button-outline:hover {
+    background: var(--color-secondary);
+}
+
+.hero-note {
+    margin-top: 35px;
+    font-size: 12px;
+    color: var(--color-gray);
+}
+
+.note-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.hero-image {
+    position: relative;
+    min-height: 430px;
+    background: var(--color-secondary);
+    border-radius: 180px 180px 20px 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(40, 20, 35, 0.7));
+    color: white;
+    display: flex;
+    flex-direction: column;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.hero-number {
+    position: absolute;
+    right: 5%;
+    top: 10%;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(214, 51, 132, 0.035);
+    pointer-events: none;
+}
+
+/* =================================
+   4. 議題介紹
+================================= */
+
+.intro {
+    text-align: center;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.intro h2 {
+    margin-bottom: 25px;
+}
+
+.intro-text {
+    max-width: 720px;
+    margin: auto;
+    color: var(--color-gray);
+    line-height: 2.2;
+    font-size: 16px;
+}
+
+/* =================================
+   5. 三大數據卡片
+================================= */
+
+.problem {
+    background: #FFF7FB;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.section-heading > p {
+    color: var(--color-gray);
+    max-width: 320px;
+    font-size: 14px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px 28px;
+    border: 1px solid #F0E1E9;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(80, 30, 60, 0.08);
+}
+
+.stat-highlight {
+    border-top: 5px solid var(--color-primary);
+}
+
+.stat-number {
+    display: block;
+    font-size: clamp(36px, 4vw, 53px);
+    color: var(--color-primary);
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+.stat-number span {
+    font-size: 22px;
+}
+
+.stat-label {
+    display: inline-block;
+    color: var(--color-accent);
+    background: var(--color-light);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 15px 0;
+}
+
+.stat-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: var(--color-gray);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.comparison {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--color-light);
+}
+
+.comparison span {
+    display: block;
+    color: var(--color-primary);
+    font-weight: 900;
+    font-size: 25px;
+}
+
+.comparison small {
+    font-size: 11px;
+    color: var(--color-gray);
+}
+
+.stat-source {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.data-note {
+    margin-top: 25px;
+    font-size: 11px;
+    color: var(--color-gray);
+}
+
+/* =================================
+   6. 行動方案
+================================= */
+
+.solution {
+    text-align: center;
+}
+
+.solution-intro {
+    color: var(--color-gray);
+    max-width: 650px;
+    margin: 20px auto 50px;
+    font-size: 14px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.step-card {
+    padding: 35px;
+    background: white;
+    border: 1px solid #F1E5EB;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    background: var(--color-light);
+    transform: translateY(-5px);
+}
+
+.step-number {
+    display: inline-block;
+    color: var(--color-primary);
+    font-size: 40px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    font-size: 13px;
+    color: var(--color-gray);
+    line-height: 2;
+}
+
+/* =================================
+   7. 行動承諾表單
+================================= */
+
+.action-section {
+    background: linear-gradient(120deg, #8E2B63, #D63384);
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 70px;
+    color: white;
+}
+
+.action-section .section-tag {
+    color: #FFD5E9;
+}
+
+.action-content h2 span {
+    color: #FFD5E9;
+}
+
+.action-content > p {
+    color: #FCE7F1;
+    margin-top: 25px;
+    max-width: 450px;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.pledge-count {
+    margin-top: 35px;
+}
+
+.pledge-count span {
+    display: block;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.3;
+}
+
+.pledge-count small {
+    font-size: 13px;
+    color: #FFE4F0;
+}
+
+.pledge-form {
+    background: white;
+    color: var(--color-dark);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(40, 0, 25, 0.15);
+}
+
+.pledge-form h3 {
+    font-size: 23px;
+}
+
+.form-description {
+    font-size: 13px;
+    color: var(--color-gray);
+    margin: 8px 0 25px;
+}
+
+.pledge-form > label:not(.checkbox-label) {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 16px 0 7px;
+}
+
+.pledge-form input[type="text"],
+.pledge-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E6DDE2;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+}
+
+.pledge-form input:focus,
+.pledge-form select:focus {
+    border-color: var(--color-primary);
+}
+
+.checkbox-label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 22px 0;
+    font-size: 12px;
+    color: var(--color-gray);
+}
+
+.checkbox-label input {
+    margin-top: 5px;
+    accent-color: var(--color-primary);
+}
+
+.submit-button {
+    width: 100%;
+}
+
+.form-message {
+    min-height: 25px;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 12px;
+    color: var(--color-primary);
+}
+
+.privacy-note {
+    text-align: center;
+    color: #999;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* =================================
+   8. 社會認同牆
+================================= */
+
+.social-section {
+    text-align: center;
+    background: #FFF7FB;
+}
+
+.social-intro {
+    color: var(--color-gray);
+    font-size: 14px;
+    margin: 15px 0 40px;
+}
+
+.pledge-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    text-align: left;
+}
+
+.voice-card {
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #F1E5EB;
+}
+
+.voice-mark {
+    font-size: 55px;
+    color: var(--color-primary);
+    font-family: Georgia, serif;
+    line-height: 1;
+}
+
+.voice-card p {
+    min-height: 75px;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.voice-author {
+    color: var(--color-primary);
+    font-size: 11px;
+}
+
+.demo-note {
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--color-gray);
+}
+
+/* =================================
+   9. 頁尾
+================================= */
+
+.footer {
+    background: #29232A;
+    color: white;
+    padding: 55px 9% 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-top p {
+    color: #BEB5BC;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+    color: #DCCBD5;
+    font-size: 11px;
+}
+
+.ai-disclosure {
+    padding: 25px;
+    background: #39313A;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.ai-disclosure h3 {
+    color: #F5A4CC;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.ai-disclosure p {
+    color: #CFC4CC;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-bottom {
+    border-top: 1px solid #49404A;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #A99EA7;
+    font-size: 11px;
+}
+
+/* =================================
+   10. 手機版 RWD
+================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 22px;
+        padding: 8px 0;
+    }
+
+    .navbar nav a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .nav-button {
+        font-size: 11px;
+        padding: 8px 13px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 10vw, 60px);
+    }
+
+    .hero-image {
+        min-height: 350px;
+        border-radius: 120px 120px 18px 18px;
+    }
+
+    .hero-number {
+        font-size: 120px;
+    }
+
+    .section-padding {
+        padding: 70px 6%;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-heading > p {
+        margin-top: 18px;
+    }
+
+    .stats-grid,
+    .steps-grid,
+    .pledge-wall {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        padding: 30px;
+    }
+
+    .action-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .pledge-form {
+        padding: 25px 20px;
+    }
+
+    .footer {
+        padding: 45px 6% 20px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .footer-info {
+        text-align: left;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 390px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .button {
+        width: 100%;
+    }
+
+    .stat-number {
+        font-size: 40px;
+    }
+
+}
